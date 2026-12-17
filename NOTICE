@@ -1,0 +1,20 @@
+wsee-domboss
+Copyright 2026 Nyapico_ (modifications)
+
+This product is a modified copy of WorldSeedEntityEngine (WSEE) 11.5.4
+  https://github.com/AtlasEngineCa/WorldSeedEntityEngine
+  Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Changes from upstream 11.5.4 (branch "domboss"):
+  - Minestom pinned to 2025.10.05-1.21.8
+  - Bone items use the item_model component; the pack generator writes one items/ definition per bone and
+    state under assets/studiodom/items/boss/<model>/, textures under textures/item/boss/ (no custom_model_data
+    range_dispatch, no vanilla item file is replaced). Model ids are the .bbmodel file names without the
+    extension.
+  - Keyframe interpolation (step / linear / catmullrom, discontinuous keyframes), loop handling (play once
+    holds the last frame), Blockbench 5.x animation axes, and the frame-cache size fix, ported from
+    WorldSeedEntityEngine 12.x (commits 1c638d5, e82e2e9; Apache-2.0)
+  - A per-player filter for the bone display entities (ModelEngine.setDisplayFilter)
+  - GenericModel.getBonePosition (world position of any bone), display brightness, relative root movement
+    and the world-space bone position fix (from 12.x cb81d5f)
+  - AnimationHandlerImpl can be ticked by its owner instead of the global scheduler; thread-safe loader caches
